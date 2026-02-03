@@ -1,0 +1,24 @@
+# buf.gen.yaml - Code generation configuration
+# This tells buf which plugins to use for generating code
+
+version: v2
+plugins:
+  # Generate Go structs from proto messages
+  - remote: buf.build/protocolbuffers/go
+    out: backend/gen
+    opt: paths=source_relative
+  
+  # Generate ConnectRPC Go server/client code
+  - remote: buf.build/connectrpc/go
+    out: backend/gen
+    opt: paths=source_relative
+  
+  # Generate ES/TypeScript for frontend
+  - remote: buf.build/bufbuild/es:v1.10.0
+    out: frontend/src/gen
+    opt: target=ts
+  
+  # Generate ConnectRPC TypeScript client
+  - remote: buf.build/connectrpc/es:v1.4.0
+    out: frontend/src/gen
+    opt: target=ts

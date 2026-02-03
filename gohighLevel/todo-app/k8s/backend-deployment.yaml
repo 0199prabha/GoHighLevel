@@ -1,0 +1,67 @@
+# backend-deployment.yaml
+# Kubernetes Deployment for the Todo Backend Service
+# 
+# Key concepts:
+# - Deployment manages pod replicas and rolling updates
+# - Pod runs our containerized Go application
+# - Labels are used for service discovery
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-backend
+  labels:
+    app: todo-backend
+spec:
+  # Single replica for development
+  replicas: 1
+  
+  # Selector tells the deployment which pods to manage
+  selector:
+    matchLabels:
+      app: todo-backend
+  
+  # Pod template
+  template:
+    metadata:
+      labels:
+        app: todo-backend
+    spec:
+      containers:
+        - name: todo-backend
+          # Image name - change tag for new versions
+          image: todo-backend:latest
+          # Never pull from registry, use local image
+          imagePullPolicy: Never
+          
+          ports:
+            - containerPort: 8080
+          
+          # Environment variables
+          env:
+            - name: PORT
+              value: "8080"
+          
+          # Resource limits (good practice)
+          resources:
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
+            requests:
+              memory: "64Mi"
+              cpu: "250m"
+          
+          # Health checks
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5

@@ -1,0 +1,53 @@
+# frontend-deployment.yaml
+# Kubernetes Deployment for the Todo Frontend
+#
+# The frontend is built at image build time with the backend URL
+# configured via VITE_BACKEND_URL environment variable
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-frontend
+  labels:
+    app: todo-frontend
+spec:
+  replicas: 1
+  
+  selector:
+    matchLabels:
+      app: todo-frontend
+  
+  template:
+    metadata:
+      labels:
+        app: todo-frontend
+    spec:
+      containers:
+        - name: todo-frontend
+          image: todo-frontend:latest
+          imagePullPolicy: Never
+          
+          ports:
+            - containerPort: 80
+          
+          resources:
+            limits:
+              memory: "64Mi"
+              cpu: "250m"
+            requests:
+              memory: "32Mi"
+              cpu: "100m"
+          
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5

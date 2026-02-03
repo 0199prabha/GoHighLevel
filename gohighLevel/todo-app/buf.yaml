@@ -1,0 +1,16 @@
+# buf.yaml - Buf configuration for protobuf management
+# Buf is a modern tool for working with Protocol Buffers
+
+version: v2
+modules:
+  - path: proto
+    name: buf.build/todo-app/todo
+# Set the Go package prefix for generated code
+deps:
+  - buf.build/googleapis/googleapis
+lint:
+  use:
+    - STANDARD
+breaking:
+  use:
+    - FILE

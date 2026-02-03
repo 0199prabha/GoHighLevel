@@ -1,0 +1,28 @@
+# backend-service.yaml
+# Kubernetes Service for the Todo Backend
+#
+# Key concepts:
+# - Service provides stable networking for pods
+# - ClusterIP type = internal only (use port-forward to access)
+# - DNS name: todo-backend.default.svc.cluster.local
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: todo-backend
+  labels:
+    app: todo-backend
+spec:
+  # ClusterIP = internal cluster access only
+  # Use NodePort or LoadBalancer for external access
+  type: ClusterIP
+  
+  # Map to pods with this label
+  selector:
+    app: todo-backend
+  
+  ports:
+    - port: 8080        # Service port (what others connect to)
+      targetPort: 8080  # Container port (where app listens)
+      protocol: TCP
+      name: http

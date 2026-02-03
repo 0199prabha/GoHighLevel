@@ -1,0 +1,25 @@
+# frontend-service.yaml
+# Kubernetes Service for the Todo Frontend
+#
+# Using NodePort so we can access the frontend
+# from outside the cluster without port-forwarding
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: todo-frontend
+  labels:
+    app: todo-frontend
+spec:
+  # NodePort exposes service on each node's IP at a static port
+  type: NodePort
+  
+  selector:
+    app: todo-frontend
+  
+  ports:
+    - port: 80           # Service port
+      targetPort: 80     # Container port (nginx)
+      nodePort: 30080    # External port (30000-32767 range)
+      protocol: TCP
+      name: http

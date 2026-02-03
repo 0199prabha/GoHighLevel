@@ -1,0 +1,44 @@
+// Schema-first development: Define your API contract here
+// This proto file is the single source of truth for both backend and frontend
+
+syntax = "proto3";
+
+package todo.v1;
+
+// Option for Go package path - this tells protoc where to generate Go code
+option go_package = "github.com/todo-app/backend/gen/todo/v1;todov1";
+
+// Todo represents a single todo item
+message Todo {
+  string id = 1;          // Unique identifier
+  string title = 2;       // Todo title/description
+  bool completed = 3;     // Whether the todo is done
+}
+
+// Request to create a new todo
+message CreateTodoRequest {
+  string title = 1;       // Title of the new todo
+}
+
+// Response after creating a todo
+message CreateTodoResponse {
+  Todo todo = 1;          // The created todo with generated ID
+}
+
+// Request to list all todos (empty - no filters needed)
+message ListTodosRequest {}
+
+// Response containing all todos
+message ListTodosResponse {
+  repeated Todo todos = 1;  // List of all todos
+}
+
+// TodoService defines our RPC endpoints
+// ConnectRPC will generate client/server code from this
+service TodoService {
+  // CreateTodo adds a new todo item
+  rpc CreateTodo(CreateTodoRequest) returns (CreateTodoResponse);
+  
+  // ListTodos returns all todo items
+  rpc ListTodos(ListTodosRequest) returns (ListTodosResponse);
+}
